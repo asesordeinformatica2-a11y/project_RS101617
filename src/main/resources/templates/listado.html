@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th=http://www.thymeleaf.org>
+<head>
+<meta charset="UTF-8">
+<title>CATEGORIAS</title>
+</head>
+<body>
+<h1> TRIP EN EL SALVADOR</h1>
+<ol>
+	<li th:each="tempTrip : ${listadoTrips}" th:text="${tempTrip}"></li>
+</ol>
+</body>
+</html>

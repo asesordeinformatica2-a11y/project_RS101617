@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <link rel="icon" href="favicon.ico">
+
+    <title>
+        TripApp | Aplicación para publicar Ofertas de Vacil en El Salvador
+    </title>
+
+    <!-- Bootstrap -->
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+
+    <!-- Estilos -->
+    <link th:href="@{/bootstrap/css/jumbotron.css}" rel="stylesheet"/>
+    <link th:href="@{/bootstrap/css/sticky-footer-navbar.css}" rel="stylesheet"/>
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+
+        <a class="navbar-brand" href="#">
+            TripApp
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarsExampleDefault"
+                aria-controls="navbarsExampleDefault"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarsExampleDefault">
+
+            <ul class="navbar-nav mr-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        Menu 1
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        Menu 2
+                    </a>
+                </li>
+
+            </ul>
+
+            <a class="btn btn-primary" href="#">
+                Ingresar
+            </a>
+
+            &nbsp;
+
+            <a class="btn btn-primary" href="#">
+                Registrarse
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main role="main">
+
+    <hr>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h4 class="card-header">
+                <strong>Datos de la Categoría</strong>
+            </h4>
+
+            <div class="card-body">
+
+                <form th:action="@{/categorias/save}"
+                      method="post"
+                      th:object="${categoria}">
+
+                    <!-- ID OCULTO PARA EDITAR -->
+                    <input type="hidden" th:field="*{id}">
+
+                    <!-- MENSAJES DE ERROR -->
+                    <div th:if="${#fields.hasErrors('*')}"
+                         class="alert alert-danger"
+                         role="alert">
+
+                        Por favor corrija los siguientes errores:
+
+                        <ul>
+
+                            <li th:each="err : ${#fields.errors('*')}"
+                                th:text="${err}">
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <!-- NOMBRE -->
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label for="nombre">
+                                    Nombre
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{nombre}"
+                                       id="nombre"
+                                       placeholder="Escriba el nombre de la categoría"
+                                       required="required">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DESCRIPCION -->
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+
+                                <label for="descripcion">
+                                    Descripción
+                                </label>
+
+                                <textarea class="form-control"
+                                          th:field="*{descripcion}"
+                                          id="descripcion"
+                                          rows="4"
+                                          placeholder="Escriba la descripción">
+                                </textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <!-- BOTONES -->
+                    <button type="submit"
+                            title="Guardar el registro"
+                            class="btn btn-primary">
+
+                        Guardar
+
+                    </button>
+
+                    <a th:href="@{/categorias/index}"
+                       class="btn btn-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <div class="container">
+
+        <p>
+
+            &copy; 2022 TripApp, Inc. |
+            WebApp Desarrollada con Spring Boot |
+            Autor: Kevin Ramos - RS101617
+
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- JavaScript -->
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+
+<script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+
+</html>
